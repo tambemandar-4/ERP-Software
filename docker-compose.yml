@@ -1,0 +1,46 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  user:
+    build:
+      context: .
+      dockerfile: services/user/Dockerfile
+    container_name: user
+    ports:
+      - "3001:3001"
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env   # ✅ correct
+
+
+      
+  bp:
+    build:
+      context: .
+      dockerfile: services/buisness_partner/Dockerfile
+    container_name: bp
+    ports:
+      - "3002:3002"
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env  
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - rabbitmq
+      - user
+    env_file:
+      - .env   # ✅ correct
