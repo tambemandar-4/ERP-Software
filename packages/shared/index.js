@@ -74,3 +74,6 @@ module.exports = {
   // ========================================================
   sql: require('mssql'),
 };
+
+// SQL Server data types for input parameters
+  // ========
